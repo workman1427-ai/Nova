@@ -1,0 +1,6 @@
+{
+  "name": "NOVA AI",
+  "description": "Autonomous AI companion with animated female avatar, natural voice, browser agent, video studio, persistent memory, and Android device controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

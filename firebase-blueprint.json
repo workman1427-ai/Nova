@@ -1,0 +1,171 @@
+{
+  "entities": {
+    "NovaConversation": {
+      "title": "NovaConversation",
+      "description": "A persistent AI conversation thread owned by the signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of owner" },
+        "title": { "type": "string", "description": "Short conversation title" },
+        "languageCode": { "type": "string", "description": "Detected or preferred language code" },
+        "lastPreview": { "type": "string", "description": "Latest message preview snippet" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on last update (FieldValue.serverTimestamp())" }
+      },
+      "required": ["userId", "title", "languageCode", "lastPreview", "createdAt", "updatedAt"]
+    },
+    "NovaMessage": {
+      "title": "NovaMessage",
+      "description": "A single message turn in a conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["USER", "ASSISTANT", "SYSTEM"] },
+        "text": { "type": "string" },
+        "emotion": { "type": "string", "enum": ["NEUTRAL", "SMILING", "THINKING", "LISTENING", "SPEAKING", "FOCUSED", "EMPATHETIC"] },
+        "languageCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "role", "text", "emotion", "languageCode", "createdAt"]
+    },
+    "NovaMemory": {
+      "title": "NovaMemory",
+      "description": "Persistent long-term or short-term user memory entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string", "enum": ["PROFILE", "PREFERENCE", "PROJECT", "KNOWLEDGE", "TASK_HISTORY"] },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "source": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "title", "content", "pinned", "source", "createdAt", "updatedAt"]
+    },
+    "NovaTask": {
+      "title": "NovaTask",
+      "description": "Multi-step autonomous task plan and execution status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "goal": { "type": "string" },
+        "agentRole": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "RUNNING", "AWAITING_APPROVAL", "COMPLETED", "FAILED"] },
+        "steps": { "type": "array", "description": "Ordered step labels (max 20)" },
+        "completedSteps": { "type": "integer" },
+        "requiresApproval": { "type": "boolean" },
+        "outputSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "goal", "agentRole", "status", "steps", "completedSteps", "requiresApproval", "outputSummary", "createdAt", "updatedAt"]
+    },
+    "NovaStudioProject": {
+      "title": "NovaStudioProject",
+      "description": "AI video production blueprint generated in the Studio.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "prompt": { "type": "string" },
+        "format": { "type": "string", "enum": ["SHORTS", "LONG_FORM", "SQUARE"] },
+        "resolution": { "type": "string", "enum": ["720p", "1080p", "4K"] },
+        "voiceStyle": { "type": "string" },
+        "script": { "type": "string" },
+        "scenes": { "type": "array" },
+        "subtitles": { "type": "string" },
+        "musicCue": { "type": "string" },
+        "thumbnailPrompt": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "prompt", "format", "resolution", "voiceStyle", "script", "scenes", "subtitles", "musicCue", "thumbnailPrompt", "description", "createdAt", "updatedAt"]
+    },
+    "NovaToolConnection": {
+      "title": "NovaToolConnection",
+      "description": "User-authorized tool integration status without storing raw credentials.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "toolKey": { "type": "string" },
+        "displayName": { "type": "string" },
+        "category": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "statusLabel": { "type": "string" },
+        "endpointNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "toolKey", "displayName", "category", "enabled", "statusLabel", "endpointNote", "createdAt", "updatedAt"]
+    },
+    "NovaAuditLog": {
+      "title": "NovaAuditLog",
+      "description": "Security and activity audit record for actions executed or requested by NOVA.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string" },
+        "action": { "type": "string" },
+        "outcome": { "type": "string" },
+        "detail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "action", "outcome", "detail", "createdAt"]
+    },
+    "NovaImprovementProposal": {
+      "title": "NovaImprovementProposal",
+      "description": "Controlled self-development improvement proposal requiring explicit user approval.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "module": { "type": "string" },
+        "title": { "type": "string" },
+        "finding": { "type": "string" },
+        "recommendation": { "type": "string" },
+        "riskLevel": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "status": { "type": "string", "enum": ["PENDING_REVIEW", "APPROVED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "module", "title", "finding", "recommendation", "riskLevel", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/conversations/{convId}": {
+      "schema": { "$ref": "NovaConversation" },
+      "description": "User-scoped conversation threads"
+    },
+    "/users/{userId}/conversations/{convId}/messages/{msgId}": {
+      "schema": { "$ref": "NovaMessage" },
+      "description": "User-scoped messages inside a conversation"
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "NovaMemory" },
+      "description": "User-scoped persistent AI memory records"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "NovaTask" },
+      "description": "User-scoped autonomous task plans"
+    },
+    "/users/{userId}/studioProjects/{projectId}": {
+      "schema": { "$ref": "NovaStudioProject" },
+      "description": "User-scoped AI video creation blueprints"
+    },
+    "/users/{userId}/tools/{toolId}": {
+      "schema": { "$ref": "NovaToolConnection" },
+      "description": "User-scoped tool integration toggles and metadata"
+    },
+    "/users/{userId}/auditLogs/{logId}": {
+      "schema": { "$ref": "NovaAuditLog" },
+      "description": "User-scoped immutable security audit logs"
+    },
+    "/users/{userId}/proposals/{proposalId}": {
+      "schema": { "$ref": "NovaImprovementProposal" },
+      "description": "User-scoped controlled self-improvement proposals"
+    }
+  }
+}
